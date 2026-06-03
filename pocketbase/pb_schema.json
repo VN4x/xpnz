@@ -1,0 +1,36 @@
+{
+  "collections": [
+    {
+      "name": "expenses",
+      "type": "base",
+      "schema": [
+        { "name": "row_number", "type": "number", "required": true },
+        { "name": "date", "type": "date", "required": true },
+        { "name": "doc_number", "type": "text" },
+        { "name": "vendor", "type": "text" },
+        { "name": "tag", "type": "text" },
+        { "name": "zero_vat", "type": "number", "required": true },
+        { "name": "vat", "type": "number", "required": true },
+        { "name": "with_vat", "type": "number", "required": true },
+        { "name": "attachment", "type": "file", "maxSelect": 1 }
+      ],
+      "listRule": "@request.auth.id != ''",
+      "viewRule": "@request.auth.id != ''",
+      "createRule": "@request.auth.id != ''",
+      "updateRule": "@request.auth.id != ''",
+      "deleteRule": "@request.auth.id != ''"
+    },
+    {
+      "name": "saved_tags",
+      "type": "base",
+      "schema": [
+        { "name": "name", "type": "text", "required": true, "unique": true }
+      ],
+      "listRule": "@request.auth.id != ''",
+      "viewRule": "@request.auth.id != ''",
+      "createRule": "@request.auth.id != ''",
+      "updateRule": "@request.auth.id != ''",
+      "deleteRule": "@request.auth.id != ''"
+    }
+  ]
+}
