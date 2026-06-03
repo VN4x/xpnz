@@ -1,0 +1,1 @@
+-keep class com.xpnz.expensetracker.data.remote.** { *; }
