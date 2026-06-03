@@ -59,6 +59,9 @@ interface ExpenseDao {
     @Query("UPDATE expenses SET isDeleted = 1, needsSync = 1 WHERE localId = :id")
     suspend fun softDelete(id: Long)
 
+    @Query("DELETE FROM expenses WHERE localId = :id")
+    suspend fun hardDelete(id: Long)
+
     @Query("SELECT * FROM expenses WHERE remoteId = :remoteId LIMIT 1")
     suspend fun getByRemoteId(remoteId: String): Expense?
 }

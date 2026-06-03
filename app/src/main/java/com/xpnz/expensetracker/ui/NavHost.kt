@@ -55,10 +55,10 @@ fun ExpenseTrackerNavHost(
             )
         }
         composable(Routes.CAMERA) {
+            val listVm: ExpenseListViewModel = viewModel(factory = factory)
             CameraCaptureScreen(
                 onCaptured = { bitmap ->
-                    val vm: ExpenseListViewModel = viewModel(factory = factory)
-                    vm.processBitmap(bitmap)
+                    listVm.processBitmap(bitmap)
                     navController.popBackStack()
                     navController.navigate(Routes.EDIT_OCR)
                 },

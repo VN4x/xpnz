@@ -100,15 +100,20 @@ class ExpenseRepository(
             if (existing == null) expenseDao.insert(parsed) else expenseDao.update(parsed.copy(localId = existing.localId))
         }
         val tags = api.listTags(bearer(token))
-        tags.items.forEach { tagDao.insert(SavedTagEntity(name = tag.name, remoteId = tag.id)) }
+        tags.items.forEach { record ->
+            tagDao.insert(SavedTagEntity(name = record.name, remoteId = record.id))
+        }
     }
 
     private suspend fun syncToServer() {
         val token = settings.authToken.first() ?: return
         val api = requireApi()
         expenseDao.getPendingSync().forEach { expense ->
-            if (expense.isDeleted && expense.remoteId != null) {
-                api.deleteExpense(bearer(token), expense.remoteId)
+            if (expense.isDeleted) {
+                if (expense.remoteId != null) {
+                    api.deleteExpense(bearer(token), expense.remoteId)
+                }
+                expenseDao.hardDelete(expense.localId)
                 return@forEach
             }
             val body = PbExpenseBody(
